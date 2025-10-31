@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MR ChatBot AJ — VIP Final Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <header class="chat-header">
+      <h1>🤖 MR ChatBot <span class="vip">AJ</span></h1>
+      <div class="header-actions">
+        <button id="change-user" class="btn small">Change User</button>
+        <button id="clear-chat" class="btn small ghost">Clear</button>
+      </div>
+    </header>
+
+    <div id="current-user" class="username-display">👤 You</div>
+
+    <main id="chat-area" class="chat-area" aria-live="polite"></main>
+
+    <form id="message-form" class="message-form" autocomplete="off">
+      <input id="message-input" name="message" type="text" placeholder="Type a message..." />
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </div>
+
+  <!-- Username Modal -->
+  <div id="username-modal" class="modal">
+    <form id="username-form" class="modal-card" autocomplete="off">
+      <h2>Enter your display name</h2>
+      <input id="username-input" name="username" type="text" placeholder="Your name (eg. Ali)" required />
+      <div class="modal-actions">
+        <button type="submit" class="btn">Start</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Confirm Clear Modal -->
+  <div id="confirm-modal" class="modal">
+    <div class="modal-card confirm-card">
+      <h3>🧹 Clear chat history?</h3>
+      <p class="muted">This will permanently remove messages for the current user.</p>
+      <div class="modal-actions confirm-controls">
+        <button id="confirm-yes" class="btn">OK</button>
+        <button id="confirm-no" class="btn cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

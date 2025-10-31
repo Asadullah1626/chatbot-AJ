@@ -1,0 +1,180 @@
+/* VIP Final Edition — style.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root{
+  --bg-1:#070013;
+  --bg-2:#16002e;
+  --accent1:#ad00ff;
+  --accent2:#ff4db4;
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.08);
+  --muted: rgba(255,255,255,0.75);
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background: linear-gradient(120deg, var(--bg-1) 0%, var(--bg-2) 50%, #2a004f 100%);
+  background-size:300% 300%;
+  animation: bgShift 12s ease infinite;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  overflow:auto; /* allow page scroll if needed */
+  color:#fff;
+}
+
+/* animated background */
+@keyframes bgShift {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Chat container */
+.chat-container{
+  width:420px;
+  max-width:96%;
+  height:88vh; /* important: fixed-ish height so internal area can scroll */
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius:16px;
+  border:1px solid rgba(173,0,255,0.16);
+  backdrop-filter: blur(12px) saturate(120%);
+  box-shadow: 0 10px 40px rgba(10,0,20,0.6), 0 0 40px rgba(173,0,255,0.08);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Header */
+.chat-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  background: linear-gradient(90deg, rgba(173,0,255,0.06), rgba(255,77,179,0.04));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  position:sticky; top:0;
+  z-index:20;
+}
+.chat-header h1{font-size:1.05rem; letter-spacing:0.6px}
+.vip{ color:var(--accent1); font-weight:700; margin-left:6px; }
+
+/* Header actions */
+.header-actions{ display:flex; gap:8px; align-items:center; }
+.btn{ background: linear-gradient(135deg,var(--accent1), #6200ea); border:none; color:#fff; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600; box-shadow:0 6px 18px rgba(173,0,255,0.14); transition: transform .18s ease, box-shadow .18s ease; }
+.btn.small{ padding:6px 10px; font-size:0.85rem; }
+.btn.ghost{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:#ddd; box-shadow:none; }
+.btn.cancel{ background: transparent; border:1px solid rgba(255,0,0,0.12); color:#ffd7d7; }
+.btn:hover{ transform: translateY(-3px); box-shadow:0 12px 30px rgba(173,0,255,0.22); }
+
+/* Username display */
+.username-display{ text-align:center; padding:8px 12px; font-size:0.9rem; opacity:0.9; color:var(--muted); }
+
+/* Chat area */
+.chat-area{
+  flex:1;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow-y:auto;             /* IMPORTANT: internal scrolling area */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollbar look */
+.chat-area::-webkit-scrollbar{ width:8px; }
+.chat-area::-webkit-scrollbar-thumb{ background: linear-gradient(180deg,var(--accent1),var(--accent2)); border-radius:8px; box-shadow: inset 0 0 6px rgba(0,0,0,0.25); }
+
+/* Message bubbles */
+.msg-row{ display:flex; gap:8px; }
+.msg-row.justify-end{ justify-content:flex-end; }
+.msg-row.justify-start{ justify-content:flex-start; }
+
+.msg-bubble{
+  max-width:75%;
+  border-radius:14px;
+  padding:10px 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  position:relative;
+  overflow:hidden;
+}
+.msg-meta{ font-size:0.68rem; opacity:0.75; margin-bottom:6px; }
+
+/* user message style */
+.user-msg{
+  background: linear-gradient(135deg,#9cffb8,#62ff94);
+  color:#08110b;
+  border-bottom-right-radius:6px;
+  box-shadow: 0 10px 26px rgba(0,180,120,0.08);
+}
+
+/* bot message style */
+.bot-msg{
+  background: linear-gradient(135deg,#6a00ff,#b300ff);
+  color:#fff;
+  border-bottom-left-radius:6px;
+  box-shadow:0 10px 26px rgba(120,0,200,0.10);
+}
+
+/* Message form */
+.message-form{
+  display:flex;
+  gap:10px;
+  padding:12px;
+  border-top:1px solid rgba(255,255,255,0.03);
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.08));
+  align-items:center;
+}
+.message-form input{
+  flex:1;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.03);
+  color:#fff;
+  outline:none;
+}
+.message-form input::placeholder{ color: rgba(255,255,255,0.5); }
+
+/* Modal styles (username & confirm) */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background: rgba(2,2,6,0.6);
+  backdrop-filter: blur(6px) saturate(120%);
+  align-items:center;
+  justify-content:center;
+  z-index:60;
+}
+.modal-card{
+  width:320px;
+  padding:18px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  box-shadow: 0 20px 40px rgba(5,0,20,0.6), 0 0 30px rgba(173,0,255,0.12);
+  text-align:center;
+  border:1px solid rgba(173,0,255,0.12);
+}
+.modal-card h2{ margin-bottom:12px; font-size:1.05rem; }
+.modal-card input{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:rgba(255,255,255,0.02); color:#fff; outline:none; }
+.modal-actions{ margin-top:12px; display:flex; justify-content:center; gap:10px; }
+
+/* Confirm-specific tweaks */
+.confirm-card h3{ margin:0 0 6px 0; font-size:1rem; }
+.confirm-card .muted{ color: rgba(255,255,255,0.8); font-size:0.88rem; margin-top:6px; }
+.confirm-controls{ display:flex; gap:12px; justify-content:center; margin-top:14px; }
+
+/* small extras */
+.small{ font-size:0.85rem; padding:6px 10px; }
+
+/* responsive */
+@media (max-width:480px){
+  .chat-container{ width:100%; height:95vh; border-radius:12px; margin:6px; }
+}
